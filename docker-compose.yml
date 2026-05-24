@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: production
+      DATABASE_URL: sqlite+aiosqlite:////data/todo.sqlite3
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-please}
+      LOG_LEVEL: INFO
+    volumes:
+      - todo-data:/data
+    restart: unless-stopped
+
+volumes:
+  todo-data:
